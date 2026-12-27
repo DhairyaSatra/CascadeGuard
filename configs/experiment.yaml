@@ -1,0 +1,9 @@
+datasets: [triviaqa, nq_open, gsm8k]    # ~3k queries total (~1k each)
+shift:
+  source: triviaqa
+  target: nq_open
+guarantee:
+  alpha: [0.02, 0.05]
+  delta: 0.1
+  n_resplits: 500
+seed: 0

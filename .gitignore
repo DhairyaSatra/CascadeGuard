@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.env
+wandb/
+.DS_Store
+# cached model outputs and run artefacts are regenerated, never committed
+data/*
+outputs/*
+!data/.gitkeep
+!outputs/.gitkeep
+.venv
+.venv.nosync

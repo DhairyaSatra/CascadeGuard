@@ -1,0 +1,21 @@
+# Free setup: small tier runs locally with Ollama (`ollama serve`), large tier on Groq's free tier
+# (export GROQ_API_KEY=...). Both speak the OpenAI-compatible API, so one code path serves both.
+small:
+  name: qwen2.5:7b-instruct
+  base_url: http://localhost:11434/v1
+  n_samples: 5
+  temperature: 0.7
+  workers: 4
+large:
+  name: openai/gpt-oss-120b      # Groq no longer lists Llama-3.3-70B; gpt-oss-120b is open-weight (Apache 2.0)
+  reasoning_effort: low
+  max_tokens: 400                # reasoning tokens count toward this
+  base_url: https://api.groq.com/openai/v1
+  api_key_env: GROQ_API_KEY
+  n_samples: 1
+  temperature: 0.0
+  workers: 2          # Groq free tier: ~30 req/min and a daily cap; rerun tomorrow, the cache resumes
+judge:
+  name: openai/gpt-oss-120b
+nli: microsoft/deberta-v3-large
+embeddings: BAAI/bge-m3

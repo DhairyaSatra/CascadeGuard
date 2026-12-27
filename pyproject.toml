@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cascadeguard"
+version = "0.1.0"
+description = "Risk-controlled small-to-large LLM cascades for free-form answers under distribution shift"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "scikit-learn", "pandas", "pyyaml", "tqdm"]
+
+[project.optional-dependencies]
+gen = ["datasets", "openai"]                                                       # week-1 data + generation
+nlp = ["torch", "transformers", "sentence-transformers"]                           # NLI clustering, embeddings (weeks 3-4)
+demo = ["gradio"]
+dev = ["pytest", "ruff", "matplotlib", "python-pptx"]                                             # matplotlib: figures in experiments
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
